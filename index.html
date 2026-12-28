@@ -35,6 +35,10 @@
     .contact-card, form { background:white; border:1px solid #e5dfd1; border-radius:7px; padding:24px; }
     .contact-card h3, form h3 { margin-top:0; font: bold 1.35rem Georgia,serif; }
     .phone { color:#8c6b2d; font-weight:bold; font-size:1.2rem; text-decoration:none; }
+    .payment-note { background:#fff; border:1px solid #e5dfd1; border-left:4px solid var(--gold); border-radius:7px; padding:20px; max-width:760px; margin:24px auto 0; }
+    .cash-alert { background:#111; color:#fff; border:2px solid var(--gold); border-radius:7px; padding:17px 20px; max-width:760px; margin:24px auto 0; text-align:center; }
+    .cash-alert strong { display:block; color:var(--gold); font-size:1.15rem; letter-spacing:.04em; text-transform:uppercase; }
+    .cash-alert p { margin:5px 0 0; }
     label { display:block; font-weight:bold; margin:12px 0 5px; font-size:.92rem; }
     input,select,textarea { width:100%; padding:11px; border:1px solid #ccc; border-radius:4px; font:inherit; background:#fff; }
     textarea { min-height:90px; resize:vertical; }
@@ -54,7 +58,7 @@
     <section class="hero">
       <div class="eyebrow">Clean car. Royal shine.</div>
       <h1>Give Your Ride<br><span>The Royal Shine.</span></h1>
-      <p>Serving Monroe, Michigan. Friendly, careful car cleaning to help your vehicle look fresh inside and out. Use the booking form to request an appointment. Every request is reviewed before it is confirmed.</p>
+      <p>Friendly, careful car cleaning to help your vehicle look fresh inside and out. Message us to request an appointment.</p>
       <a class="button" href="#contact">Request a Booking</a>
     </section>
 
@@ -78,29 +82,39 @@
 
     <section id="contact">
       <h2 class="section-title">Contact &amp; Booking</h2>
-      <p class="section-intro">Send a booking request below. Rudy’s Royal Shine accepts up to 10 confirmed appointments per day; availability is checked before approval.</p>
+      <p class="section-intro">Call or text the business number, or send a booking request below. We accept up to 10 bookings per day.</p>
       <div class="contact-wrap">
         <div class="contact-card">
-          <h3>Meet Royal</h3>
-          <p>Royal is the planned AI receptionist for Rudy’s Royal Shine. Website chat and website calling are still being set up and are not active yet.</p>
-          <p><strong>Booking requests</strong><br>Use the form to email your request to our scheduling team. A parent/guardian reviews requests and confirms appointments.</p>
-          <p class="fineprint">Please do not treat a submitted request as an appointment confirmation. We will contact you after checking availability.</p>
+          <h3>Get in touch</h3>
+          <p><strong>Phone / Text</strong><br><a class="phone" href="tel:+17344970265">734-497-0265</a></p>
+          <p>When you text, please include your name, vehicle type, and the service you are interested in.</p>
+          <a class="button" href="sms:+17344970265?body=Hi%2C%20I%27m%20interested%20in%20booking%20a%20car%20cleaning.">Text Rudy's Royal Shine</a>
+          <p class="fineprint">Appointments are requests until confirmed. A parent/guardian helps manage this business contact number and scheduling.</p>
         </div>
         <form id="bookingForm">
           <h3>Request a booking</h3>
-          <p class="fineprint"><strong>Daily limit:</strong> Maximum 10 confirmed appointments per day. Requests are checked manually against availability; this website does not automatically reserve a time or enforce the daily limit.</p>
+          <p class="fineprint"><strong>Daily limit:</strong> Rudy’s Royal Shine accepts a maximum of 10 confirmed bookings per day. Requests are not confirmed until we reply. If your chosen day is full, we’ll help find another day.</p>
           <label for="customer">Your name</label><input id="customer" name="customer" autocomplete="name" required />
           <label for="service">Service</label>
           <select id="service" name="service" required>
             <option value="">Choose a service</option><option>Exterior Wash</option><option>Interior Clean</option><option>Full Basic Clean</option><option>SUV or Truck Clean</option>
           </select>
           <label for="vehicle">Vehicle type</label><input id="vehicle" name="vehicle" placeholder="Example: sedan, SUV, truck" required />
-          <label for="day">Preferred date</label><input id="day" name="day" type="date" required />
-          <label for="time">Preferred time</label><select id="time" name="time" required><option value="">Choose a time window</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+          <label for="day">Preferred day</label><input id="day" name="day" placeholder="Example: Saturday" />
           <label for="notes">Extra details (optional)</label><textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea>
-          <button class="button" type="submit">Email booking request</button>
-          <p class="fineprint">This opens your email app with your request filled in. Review it and tap Send. Your appointment is not confirmed until a parent/guardian approves it and replies.</p>
+          <button class="button" type="submit">Send booking request by text</button>
+          <p class="fineprint">This opens your phone's messaging app with the request filled in. Review it and tap Send to submit it.</p>
         </form>
+      </div>
+      <div class="cash-alert" role="note" aria-label="Payment information">
+        <strong>Important: We Mainly Accept Cash</strong>
+        <p>Please plan to pay with cash. Cash App is also available after your appointment is approved.</p>
+      </div>
+      <div class="payment-note">
+        <h3>Pay after your appointment is approved</h3>
+        <p>Please wait until Rudy’s Royal Shine confirms your appointment before making a payment. After approval, you can pay through Cash App using the button below.</p>
+        <a class="button" href="https://cash.app/$Rudolphs67" target="_blank" rel="noopener noreferrer">Pay with Cash App</a>
+        <p class="fineprint">Cash App payments are handled by Cash App. Payment options, including use of a linked card, depend on the payer’s Cash App account and available options. This website does not process card payments directly.</p>
       </div>
     </section>
   </main>
@@ -117,14 +131,10 @@
         `Name: ${data.get('customer')}`,
         `Service: ${data.get('service')}`,
         `Vehicle: ${data.get('vehicle')}`,
-        `Preferred date: ${data.get('day')}`,
-        `Preferred time: ${data.get('time')}`,
-        `Details: ${data.get('notes') || 'None'}`,
-        '',
-        'Please review this request and reply with availability. This is not a confirmed appointment.'
+        `Preferred day: ${data.get('day') || 'Not specified'}`,
+        `Details: ${data.get('notes') || 'None'}`
       ].join('\n');
-      const subject = `Booking request - ${data.get('customer')}`;
-      window.location.href = 'mailto:Cheetoreindeer@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+      window.location.href = 'sms:+17344970265?&body=' + encodeURIComponent(message);
     });
   </script>
 </body>
