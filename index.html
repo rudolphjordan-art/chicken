@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Rudy's Royal Shine | Car Cleaning</title>
+  <style>
+    :root { --black:#111; --gold:#c6a45a; --cream:#f7f5ef; --muted:#6b6b6b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--black); background:var(--cream); line-height:1.6; }
+    header { background:var(--black); color:white; padding:22px 7%; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    .brand { font-family:Georgia,serif; font-size:1.35rem; letter-spacing:.04em; }
+    .brand span { color:var(--gold); }
+    nav a { color:white; text-decoration:none; margin-left:18px; font-size:.95rem; }
+    nav a:hover { color:var(--gold); }
+    .hero { padding:86px 7%; text-align:center; background:linear-gradient(135deg,#171717,#303030); color:white; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:bold; }
+    h1 { font: bold clamp(2.5rem,7vw,4.8rem)/1.05 Georgia,serif; margin:14px 0; }
+    h1 span { color:var(--gold); }
+    .hero p { max-width:620px; margin:0 auto 26px; color:#e4e4e4; }
+    .button { display:inline-block; background:var(--gold); color:#111; text-decoration:none; border:0; border-radius:4px; padding:13px 22px; font-weight:bold; cursor:pointer; }
+    section { padding:62px 7%; }
+    .section-title { text-align:center; font: bold 2.2rem Georgia,serif; margin:0 0 10px; }
+    .section-intro { text-align:center; color:var(--muted); max-width:650px; margin:0 auto 32px; }
+    .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; max-width:1100px; margin:auto; }
+    .service { background:white; padding:25px; border:1px solid #e5dfd1; border-top:4px solid var(--gold); border-radius:7px; display:flex; flex-direction:column; }
+    .service h3 { margin:0 0 8px; font: bold 1.3rem Georgia,serif; }
+    .price { font-size:1.8rem; font-weight:bold; color:#9b7836; margin:8px 0; }
+    .service p { color:var(--muted); flex:1; }
+    .service a { text-align:center; margin-top:12px; }
+    .about { background:#eeeae0; }
+    .about-inner { max-width:780px; margin:auto; text-align:center; }
+    .contact-wrap { max-width:760px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
+    .contact-card, form { background:white; border:1px solid #e5dfd1; border-radius:7px; padding:24px; }
+    .contact-card h3, form h3 { margin-top:0; font: bold 1.35rem Georgia,serif; }
+    .phone { color:#8c6b2d; font-weight:bold; font-size:1.2rem; text-decoration:none; }
+    label { display:block; font-weight:bold; margin:12px 0 5px; font-size:.92rem; }
+    input,select,textarea { width:100%; padding:11px; border:1px solid #ccc; border-radius:4px; font:inherit; background:#fff; }
+    textarea { min-height:90px; resize:vertical; }
+    form button { width:100%; margin-top:18px; font:inherit; }
+    .fineprint { color:var(--muted); font-size:.82rem; margin-top:12px; }
+    footer { background:#111; color:#ddd; text-align:center; padding:24px 7%; font-size:.9rem; }
+    footer span { color:var(--gold); }
+    @media(max-width:650px) { .contact-wrap { grid-template-columns:1fr; } nav a { margin:0 12px 0 0; } header { justify-content:center; text-align:center; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">RUDY'S <span>ROYAL SHINE</span></div>
+    <nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Serving Monroe, Michigan · Clean car. Royal shine.</div>
+      <h1>Give Your Ride<br><span>The Royal Shine.</span></h1>
+      <p>Friendly, careful car cleaning to help your vehicle look fresh inside and out. Proudly serving Monroe, Michigan. Message us to request an appointment.</p>
+      <a class="button" href="#contact">Request a Booking</a>
+    </section>
+
+    <section id="services">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-intro">Simple starter packages. Final pricing is confirmed with you before the work begins.</p>
+      <div class="services">
+        <article class="service"><h3>Exterior Wash</h3><div class="price">From $20</div><p>Hand wash, rinse, and exterior dry for a clean, fresh finish.</p><a class="button" href="#contact" data-service="Exterior Wash">Book this service</a></article>
+        <article class="service"><h3>Interior Clean</h3><div class="price">From $25</div><p>Interior vacuum and a careful wipe-down of accessible surfaces.</p><a class="button" href="#contact" data-service="Interior Clean">Book this service</a></article>
+        <article class="service"><h3>Full Basic Clean</h3><div class="price">From $40</div><p>A basic inside-and-out refresh to get your vehicle looking neat.</p><a class="button" href="#contact" data-service="Full Basic Clean">Book this service</a></article>
+        <article class="service"><h3>SUVs &amp; Trucks</h3><div class="price">From $50</div><p>Basic cleaning for larger vehicles. Price may vary by size and condition.</p><a class="button" href="#contact" data-service="SUV or Truck Clean">Book this service</a></article>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="about-inner">
+        <h2 class="section-title">About Rudy's Royal Shine</h2>
+        <p>We believe every vehicle deserves a little extra shine. Rudy's Royal Shine focuses on friendly service, attention to detail, and straightforward pricing. We are based in Monroe, Michigan. Thanks for supporting a local small business!</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact &amp; Booking</h2>
+      <p class="section-intro">Call or text the business number, or send a booking request below. We accept up to 10 bookings per day.</p>
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <h3>Get in touch</h3>
+          <p><strong>Phone / Text</strong><br><a class="phone" href="tel:+17344970265">734-497-0265</a></p>
+          <p><strong>Location</strong><br>Monroe, Michigan</p>
+          <p>When you text, please include your name, vehicle type, and the service you are interested in.</p>
+          <p><strong>AI phone assistant</strong><br>We are preparing an AI phone assistant to answer calls, explain services, collect booking details, and help request appointments. Until it is activated, calls are handled by our business team.</p>
+          <a class="button" href="sms:+17344970265?body=Hi%2C%20I%27m%20interested%20in%20booking%20a%20car%20cleaning.">Text Rudy's Royal Shine</a>
+          <p class="fineprint">Appointments are requests until confirmed. A parent/guardian helps manage this business contact number and scheduling.</p>
+        </div>
+        <form id="bookingForm">
+          <h3>Request a booking</h3>
+          <p class="fineprint"><strong>Daily limit:</strong> Rudy’s Royal Shine accepts a maximum of 10 confirmed bookings per day. Requests are not confirmed until we reply. If your chosen day is full, we’ll help find another day.</p>
+          <label for="customer">Your name</label><input id="customer" name="customer" autocomplete="name" required />
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="">Choose a service</option><option>Exterior Wash</option><option>Interior Clean</option><option>Full Basic Clean</option><option>SUV or Truck Clean</option>
+          </select>
+          <label for="vehicle">Vehicle type</label><input id="vehicle" name="vehicle" placeholder="Example: sedan, SUV, truck" required />
+          <label for="day">Preferred day</label><input id="day" name="day" placeholder="Example: Saturday" />
+          <label for="notes">Extra details (optional)</label><textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea>
+          <button class="button" type="submit">Send booking request by text</button>
+          <p class="fineprint">This opens your phone's messaging app with the request filled in. Review it and tap Send to submit it.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>© <span>Rudy's Royal Shine</span> · Thanks for supporting local small business.</footer>
+  <script>
+    document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
+      document.getElementById('service').value = link.dataset.service;
+    }));
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const message = [
+        "Rudy's Royal Shine booking request:",
+        `Name: ${data.get('customer')}`,
+        `Service: ${data.get('service')}`,
+        `Vehicle: ${data.get('vehicle')}`,
+        `Preferred day: ${data.get('day') || 'Not specified'}`,
+        `Details: ${data.get('notes') || 'None'}`
+      ].join('\n');
+      window.location.href = 'sms:+17344970265?&body=' + encodeURIComponent(message);
+    });
+  </script>
+</body>
+</html>
