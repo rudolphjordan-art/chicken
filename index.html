@@ -6,46 +6,49 @@
   <meta name="theme-color" content="#111111" />
   <title>Rudy's Royal Shine | Car Cleaning</title>
   <style>
-    :root { --black:#111; --gold:#c6a45a; --cream:#f7f5ef; --muted:#6b6b6b; }
+    :root { --black:#080b12; --blue:#168cff; --cream:#f3f7fc; --muted:#5c6675; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--black); background:var(--cream); line-height:1.6; }
     header { background:var(--black); color:white; padding:22px 7%; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
     .brand { font-family:Georgia,serif; font-size:1.35rem; letter-spacing:.04em; }
-    .brand span { color:var(--gold); }
+    .brand span { color:var(--blue); }
     nav a { color:white; text-decoration:none; margin-left:18px; font-size:.95rem; }
-    nav a:hover { color:var(--gold); }
-    .hero { padding:86px 7%; text-align:center; background:linear-gradient(135deg,#171717,#303030); color:white; }
-    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:bold; }
+    nav a:hover { color:var(--blue); }
+    .hours-bar { background:#0e1b2c; color:#fff; text-align:center; padding:10px 5%; font-weight:700; letter-spacing:.04em; }
+    .hours-bar span { color:#66b6ff; margin-left:10px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #168cff; outline-offset:3px; }
+    .hero { padding:86px 7%; text-align:center; background:linear-gradient(135deg,#080b12,#102b4d 58%,#07111f); color:white; }
+    .eyebrow { color:var(--blue); text-transform:uppercase; letter-spacing:.22em; font-size:.78rem; font-weight:bold; }
     h1 { font: bold clamp(2.5rem,7vw,4.8rem)/1.05 Georgia,serif; margin:14px 0; }
-    h1 span { color:var(--gold); }
+    h1 span { color:var(--blue); }
     .hero p { max-width:620px; margin:0 auto 26px; color:#e4e4e4; }
-    .button { display:inline-block; background:var(--gold); color:#111; text-decoration:none; border:0; border-radius:4px; padding:13px 22px; font-weight:bold; cursor:pointer; }
+    .button { display:inline-block; background:var(--blue); color:#111; text-decoration:none; border:0; border-radius:8px; padding:13px 22px; font-weight:bold; cursor:pointer; }
     section { padding:62px 7%; }
     .section-title { text-align:center; font: bold 2.2rem Georgia,serif; margin:0 0 10px; }
     .section-intro { text-align:center; color:var(--muted); max-width:650px; margin:0 auto 32px; }
     .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; max-width:1100px; margin:auto; }
-    .service { background:white; padding:25px; border:1px solid #e5dfd1; border-top:4px solid var(--gold); border-radius:7px; display:flex; flex-direction:column; }
+    .service { background:white; padding:25px; border:1px solid #dce5f0; border-top:4px solid var(--blue); border-radius:12px; display:flex; flex-direction:column; }
     .service h3 { margin:0 0 8px; font: bold 1.3rem Georgia,serif; }
-    .price { font-size:1.8rem; font-weight:bold; color:#9b7836; margin:8px 0; }
+    .price { font-size:1.8rem; font-weight:bold; color:#0878df; margin:8px 0; }
     .service p { color:var(--muted); flex:1; }
     .service a { text-align:center; margin-top:12px; }
-    .about { background:#eeeae0; }
+    .about { background:#eaf2fc; }
     .about-inner { max-width:780px; margin:auto; text-align:center; }
     .contact-wrap { max-width:760px; margin:auto; display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start; }
-    .contact-card, form { background:white; border:1px solid #e5dfd1; border-radius:7px; padding:24px; }
+    .contact-card, form { background:white; border:1px solid #dce5f0; border-radius:12px; padding:24px; }
     .contact-card h3, form h3 { margin-top:0; font: bold 1.35rem Georgia,serif; }
-    .phone { color:#8c6b2d; font-weight:bold; font-size:1.2rem; text-decoration:none; }
-    .payment-note { background:#fff; border:1px solid #e5dfd1; border-left:4px solid var(--gold); border-radius:7px; padding:20px; max-width:760px; margin:24px auto 0; }
-    .cash-alert { background:#111; color:#fff; border:2px solid var(--gold); border-radius:7px; padding:17px 20px; max-width:760px; margin:24px auto 0; text-align:center; }
-    .cash-alert strong { display:block; color:var(--gold); font-size:1.15rem; letter-spacing:.04em; text-transform:uppercase; }
+    .phone { color:#0878df; font-weight:bold; font-size:1.2rem; text-decoration:none; }
+    .payment-note { background:#fff; border:1px solid #dce5f0; border-left:4px solid var(--blue); border-radius:12px; padding:20px; max-width:760px; margin:24px auto 0; }
+    .cash-alert { background:#111; color:#fff; border:2px solid var(--blue); border-radius:12px; padding:17px 20px; max-width:760px; margin:24px auto 0; text-align:center; }
+    .cash-alert strong { display:block; color:var(--blue); font-size:1.15rem; letter-spacing:.04em; text-transform:uppercase; }
     .cash-alert p { margin:5px 0 0; }
     label { display:block; font-weight:bold; margin:12px 0 5px; font-size:.92rem; }
     input,select,textarea { width:100%; padding:11px; border:1px solid #ccc; border-radius:4px; font:inherit; background:#fff; }
     textarea { min-height:90px; resize:vertical; }
     form button { width:100%; margin-top:18px; font:inherit; }
     .fineprint { color:var(--muted); font-size:.82rem; margin-top:12px; }
-    footer { background:#111; color:#ddd; text-align:center; padding:24px 7%; font-size:.9rem; }
-    footer span { color:var(--gold); }
+    footer { background:#080b12; color:#ddd; text-align:center; padding:24px 7%; font-size:.9rem; }
+    footer span { color:var(--blue); }
     @media(max-width:650px) { .contact-wrap { grid-template-columns:1fr; } nav a { margin:0 12px 0 0; } header { justify-content:center; text-align:center; } }
   </style>
 </head>
@@ -54,6 +57,7 @@
     <div class="brand">RUDY'S <span>ROYAL SHINE</span></div>
     <nav><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>
+  <div class="hours-bar" role="note">BUSINESS HOURS · 10:00 AM–5:00 PM <span>Monroe, Michigan</span></div>
   <main>
     <section class="hero">
       <div class="eyebrow">Clean car. Royal shine.</div>
@@ -82,11 +86,11 @@
 
     <section id="contact">
       <h2 class="section-title">Contact &amp; Booking</h2>
-      <p class="section-intro">Call or text the business number, or send a booking request below. We accept up to 10 bookings per day.</p>
+      <p class="section-intro">Request a convenient appointment. Open 10 AM to 5 PM. Up to 10 confirmed bookings are accepted per day.</p>
       <div class="contact-wrap">
         <div class="contact-card">
           <h3>Get in touch</h3>
-          <p><strong>Phone / Text</strong><br><a class="phone" href="tel:+17344970265">734-497-0265</a></p>
+          <p><strong>Business phone / text</strong><br><a class="phone" href="tel:+17344970265">734-497-0265</a></p><p><strong>Hours</strong><br>10:00 AM–5:00 PM</p><p><strong>Service area</strong><br>Monroe, Michigan</p>
           <p>When you text, please include your name, vehicle type, and the service you are interested in.</p>
           <a class="button" href="sms:+17344970265?body=Hi%2C%20I%27m%20interested%20in%20booking%20a%20car%20cleaning.">Text Rudy's Royal Shine</a>
           <p class="fineprint">Appointments are requests until confirmed. A parent/guardian helps manage this business contact number and scheduling.</p>
@@ -100,10 +104,19 @@
             <option value="">Choose a service</option><option>Exterior Wash</option><option>Interior Clean</option><option>Full Basic Clean</option><option>SUV or Truck Clean</option>
           </select>
           <label for="vehicle">Vehicle type</label><input id="vehicle" name="vehicle" placeholder="Example: sedan, SUV, truck" required />
-          <label for="day">Preferred day</label><input id="day" name="day" placeholder="Example: Saturday" />
-          <label for="notes">Extra details (optional)</label><textarea id="notes" name="notes" placeholder="Anything we should know?"></textarea>
+          <label for="location">Your general location</label><input id="location" name="location" autocomplete="street-address" placeholder="City or area (don't enter a private home address here)" required />
+          <label for="serviceType">How would you like service?</label>
+          <select id="serviceType" name="serviceType" required>
+            <option value="">Choose one</option>
+            <option>I'll drop the vehicle off</option>
+            <option>Please come to my location</option>
+          </select>
+          <label for="day">Preferred date</label><input id="day" name="day" type="date" required />
+          <label for="time">Preferred appointment time</label><input id="time" name="time" type="time" min="10:00" max="17:00" required />
+          <p class="fineprint">Appointments must be requested at least one hour ahead and within business hours. Your requested time is not confirmed until the business reviews availability and replies.</p>
+          <label for="notes">Extra details (optional)</label><textarea id="notes" name="notes" placeholder="Anything else you'd like us to know? Add special requests or questions here."></textarea>
           <button class="button" type="submit">Send booking request by text</button>
-          <p class="fineprint">This opens your phone's messaging app with the request filled in. Review it and tap Send to submit it.</p>
+          <p class="fineprint">This opens your phone's messaging app with your request filled in. Review it and tap Send. A parent/guardian or business contact will review the request and reply. This page does not send automatic AI replies or confirm appointments.</p>
         </form>
       </div>
       <div class="cash-alert" role="note" aria-label="Payment information">
@@ -123,16 +136,51 @@
     document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', () => {
       document.getElementById('service').value = link.dataset.service;
     }));
+    const dateInput = document.getElementById('day');
+    const timeInput = document.getElementById('time');
+    function updateBookingMinimums() {
+      const now = new Date();
+      const earliest = new Date(now.getTime() + 60 * 60 * 1000);
+      const localDate = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+      dateInput.min = localDate(now);
+      if (dateInput.value === localDate(now)) {
+        timeInput.min = `${String(earliest.getHours()).padStart(2,'0')}:${String(earliest.getMinutes()).padStart(2,'0')}`;
+      } else {
+        timeInput.min = '10:00';
+      }
+    }
+    dateInput.addEventListener('change', updateBookingMinimums);
+    updateBookingMinimums();
+
     document.getElementById('bookingForm').addEventListener('submit', function(event) {
       event.preventDefault();
+      updateBookingMinimums();
       const data = new FormData(this);
+      const selectedDate = data.get('day');
+      const selectedTime = data.get('time');
+      const chosen = new Date(`${selectedDate}T${selectedTime}`);
+      const now = new Date();
+      if (chosen.getTime() < now.getTime() + 60 * 60 * 1000) {
+        event.preventDefault();
+        alert('Please choose an appointment at least one hour from now.');
+        return;
+      }
+      if (selectedTime < '10:00' || selectedTime > '17:00') {
+        event.preventDefault();
+        alert('Please choose a time between 10:00 AM and 5:00 PM.');
+        return;
+      }
+      const dataMessage = new FormData(this);
       const message = [
         "Rudy's Royal Shine booking request:",
-        `Name: ${data.get('customer')}`,
-        `Service: ${data.get('service')}`,
-        `Vehicle: ${data.get('vehicle')}`,
-        `Preferred day: ${data.get('day') || 'Not specified'}`,
-        `Details: ${data.get('notes') || 'None'}`
+        `Name: ${dataMessage.get('customer')}`,
+        `Service: ${dataMessage.get('service')}`,
+        `Vehicle: ${dataMessage.get('vehicle')}`,
+        `Location: ${dataMessage.get('location')}`,
+        `Service method: ${dataMessage.get('serviceType')}`,
+        `Preferred date: ${dataMessage.get('day')}`,
+        `Preferred time: ${dataMessage.get('time')}`,
+        `Details: ${dataMessage.get('notes') || 'None'}`
       ].join('\n');
       window.location.href = 'sms:+17344970265?&body=' + encodeURIComponent(message);
     });
